@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipt</title>
+</head>
+<body>
+
+<h2>Booking Receipt</h2>
+<p>Hospital: {{ booking.hospital_name }}</p>
+<p>Days: {{ booking.days }}</p>
+<p>Total Paid: ₹{{ booking.total_price }}</p>
+<p>Date: {{ booking.booking_date }}</p>
+
+<button onclick="window.print()">Download / Print</button>
+
+</body>
+</html>

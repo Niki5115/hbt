@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking History</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            min-height: 100vh;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white">My Booking History</h2>
+        <div>
+            <a href="/dashboard" class="btn btn-primary">Back</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="card p-4">
+
+        {% if bookings %}
+            <table class="table table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Days</th>
+                        <th>Total Price</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.hospital_name }}</td>
+                        <td>{{ booking.days }}</td>
+                        <td>₹{{ booking.total_price }}</td>
+                        <td>{{ booking.booking_date }}</td>
+                        <td>
+                            <a href="/cancel_booking/{{ booking.id }}"
+                               class="btn btn-danger btn-sm">
+                               Cancel
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h5 class="text-center">No bookings found</h5>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
